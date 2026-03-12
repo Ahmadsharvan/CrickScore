@@ -1,0 +1,14 @@
+{
+  "name": "ai-cricket-match-engine",
+  "version": "1.0.0",
+  "description": "AI-powered full-stack cricket scoring and analytics platform",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run dev",
+    "dev": "npm run start:backend & npm run start:frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

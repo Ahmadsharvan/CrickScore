@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cricket-dark text-white font-sports;
+    background: radial-gradient(ellipse at top, #0d2137 0%, #0d1117 60%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cricket-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cricket-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cricket-accent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-cricket-card border border-cricket-border rounded-xl p-4;
+  }
+
+  .btn-primary {
+    @apply bg-cricket-accent hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-cricket-card hover:bg-cricket-border border border-cricket-border text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200 hover:scale-105;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 hover:scale-105;
+  }
+
+  .btn-success {
+    @apply bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 hover:scale-105;
+  }
+
+  .score-badge {
+    @apply text-cricket-accent font-display text-4xl;
+  }
+
+  .label {
+    @apply text-gray-400 text-xs uppercase tracking-wider;
+  }
+
+  .input-field {
+    @apply bg-cricket-dark border border-cricket-border rounded-lg px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-cricket-accent focus:ring-1 focus:ring-cricket-accent w-full;
+  }
+
+  .select-field {
+    @apply bg-cricket-dark border border-cricket-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cricket-accent focus:ring-1 focus:ring-cricket-accent w-full;
+  }
+
+  .gradient-scoreboard {
+    background: linear-gradient(135deg, #1e3a5f 0%, #0d1117 50%, #1a2a1a 100%);
+    @apply border border-cricket-border rounded-xl;
+  }
+
+  .commentary-text {
+    @apply text-sm text-gray-300 leading-relaxed;
+  }
+
+  .over-pill {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold;
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+  }
+}
+
+/* Confetti animation */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  animation: confetti-fall 2s ease-in forwards;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Pulse glow for live indicator */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 5px #ef4444;
+  }
+
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 15px #ef4444;
+  }
+}
+
+.live-indicator {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Score animation */
+@keyframes scoreFlash {
+  0% {
+    transform: scale(1);
+    background-color: transparent;
+  }
+
+  50% {
+    transform: scale(1.1);
+    background-color: rgba(249, 115, 22, 0.2);
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: transparent;
+  }
+}
+
+.score-flash {
+  animation: scoreFlash 0.6s ease-out;
+}
